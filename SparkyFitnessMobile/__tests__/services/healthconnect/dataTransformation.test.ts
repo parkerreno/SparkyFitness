@@ -1023,7 +1023,7 @@ describe('transformHealthRecords', () => {
       const records = [
         { time: '2024-01-15T08:00:00Z', percentage: { inPercent: 15.5 } },
       ];
-      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat' }) as TransformedRecord[];
+      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat_percentage' }) as TransformedRecord[];
 
       expect(result).toHaveLength(1);
       expect(result[0].value).toBe(15.5);
@@ -1033,7 +1033,7 @@ describe('transformHealthRecords', () => {
       const records = [
         { time: '2024-01-15T08:00:00Z', percentage: 18.0 },
       ];
-      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat' }) as TransformedRecord[];
+      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat_percentage' }) as TransformedRecord[];
 
       expect(result).toHaveLength(1);
       expect(result[0].value).toBe(18.0);
@@ -1043,7 +1043,7 @@ describe('transformHealthRecords', () => {
       const records = [
         { time: '2024-01-15T08:00:00Z', value: 20.0 },
       ];
-      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat' }) as TransformedRecord[];
+      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat_percentage' }) as TransformedRecord[];
 
       expect(result).toHaveLength(1);
       expect(result[0].value).toBe(20.0);
@@ -1053,7 +1053,7 @@ describe('transformHealthRecords', () => {
       const records = [
         { time: '2024-01-15T08:00:00Z', bodyFat: 22.0 },
       ];
-      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat' }) as TransformedRecord[];
+      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat_percentage' }) as TransformedRecord[];
 
       expect(result).toHaveLength(1);
       expect(result[0].value).toBe(22.0);
@@ -1063,7 +1063,7 @@ describe('transformHealthRecords', () => {
       const records = [
         { time: '2024-01-15T08:00:00Z', bodyFatPercentage: { inPercent: 25.0 } },
       ];
-      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat' }) as TransformedRecord[];
+      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat_percentage' }) as TransformedRecord[];
 
       expect(result).toHaveLength(1);
       expect(result[0].value).toBe(25.0);
@@ -1074,7 +1074,7 @@ describe('transformHealthRecords', () => {
         { time: '2024-01-15T08:00:00Z', percentage: { inPercent: -5 } },
         { time: '2024-01-16T08:00:00Z', percentage: { inPercent: 150 } },
       ];
-      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat' });
+      const result = transformHealthRecords(records, { recordType: 'BodyFat', unit: '%', type: 'body_fat_percentage' });
 
       expect(result).toHaveLength(0); // Both invalid
     });

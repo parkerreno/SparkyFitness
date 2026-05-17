@@ -522,7 +522,9 @@ async function processHealthData(
           break;
         }
         case 'weight':
-        case 'body_fat_percentage': {
+        case 'body_fat_percentage':
+        case 'body_fat':
+        case 'BodyFat': {
           const numericValue = parseFloat(value);
           if (isNaN(numericValue) || numericValue <= 0) {
             errors.push({
@@ -531,7 +533,15 @@ async function processHealthData(
             });
             break;
           }
-          const checkInMeasurements = { [type]: numericValue };
+          // Remap alias type names to the canonical check_in_measurements
+          // column. ALLOWED_CHECK_IN_COLUMNS in measurementRepository.ts only
+          // accepts `body_fat_percentage`; passing { body_fat: ... } would be
+          // silently filtered out and the value would be lost.
+          const column =
+            type === 'body_fat' || type === 'BodyFat'
+              ? 'body_fat_percentage'
+              : type;
+          const checkInMeasurements = { [column]: numericValue };
           result = await measurementRepository.upsertCheckInMeasurements(
             userId,
             actingUserId,
